@@ -1,0 +1,10 @@
+# PDF crudos: se reconstruyen con scrapers/descargar.py (no se versionan)
+corpus/raw/
+# Entornos y artefactos de entrenamiento
+__pycache__/
+.venv/
+train/checkpoints/
+*.gguf
+# Índices construidos: se regeneran desde corpus/texto
+index/*.bin
+index/*.lock

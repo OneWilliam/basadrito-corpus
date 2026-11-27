@@ -1,0 +1,53 @@
+# Inventario oficial del corpus normativo UNJBG (OUT-68).
+# Reglas: toda entrada cita URL oficial, fecha/versión y procedencia.
+# Los PDF crudos viven en corpus/raw/ (no se versionan); el texto extraído sí.
+# Hash = SHA-256 del archivo descargado; sirve para detectar cambios de versión.
+
+corpus:
+  - id: reglamento-pregrado-2023
+    titulo: Reglamento Académico de Estudios de Pregrado - UNJBG (2023)
+    tipo: reglamento
+    vigente: true
+    url: https://resoluciones.unjbg.edu.pe/storage/pdf/cu199352023.pdf
+    url_alternativa: http://fcje.unjbg.edu.pe/resources/fotoDisposicion/d5b9b3_15082023_REGL_ESTUDIOS_PREGRADOIISEM2023.pdf
+    procedencia: Resolución Consejo Universitario Nº 19935-2023-UNJBG (10-08-2023); registro gob.pe/institucion/unjbg/normas-legales/5517650
+    version: Vigencia II semestre académico 2023 (154 artículos)
+    fecha_publicacion: 2023-08-10
+    fecha_consulta: 2026-11-27
+    sha256: 870ecaaf4c4563d85824013aca50f7ba19fbd52da8ab9734d9cfecb9f1b4b38f
+    extraccion: pendiente_ocr  # PDF escaneado, sin capa de texto
+    notas: Reemplaza a las versiones 2018 y 2014; cubre matrícula, asistencia, evaluación, sustitutorio, créditos.
+
+  - id: calendario-academico-2026
+    titulo: Calendario Académico 2026 (actualizado)
+    tipo: calendario
+    vigente: true
+    url: https://resoluciones.unjbg.edu.pe/storage/pdf/cu245882026.pdf
+    procedencia: Resolución Consejo Universitario Nº 24588-2026-UNJBG (13-03-2026), que modifica el aprobado por R.C.U. Nº 23990-2025-UNJBG; registro gob.pe/institucion/unjbg/normas-legales/8120088
+    version: 2026, con inicio 2026-I reprogramado al 30-03-2026
+    fecha_publicacion: 2026-03-13
+    fecha_consulta: 2026-11-27
+    sha256: 57d5a32264159f219143097bd4046cfbd7ebe19f0371f4c0c40623f175c3789f
+    extraccion: ok
+    notas: Fechas de matrículas, evaluaciones parciales, sustitutorio y cierre de ambos semestres 2026.
+
+  - id: reglamento-admision-2026-2
+    titulo: Reglamento del Proceso de Admisión al Pregrado 2026-II
+    tipo: reglamento
+    vigente: true
+    url: https://admision.unjbg.edu.pe/reglamento-2026-2.pdf
+    procedencia: Dirección de Admisión UNJBG; base Resolución Consejo Universitario Nº 14291-2017-UNJBG y modificatorias 19776-2023 y 19992-2023
+    version: Actualizado hasta julio 2026
+    fecha_publicacion: 2026-07-01  # aproximada, el PDF dice "actualizado hasta julio del 2026"
+    fecha_consulta: 2026-11-27
+    sha256: ebab4b1e8dd495d74ef0e8af402489cd62fc1b93b440b27fe6e0ee9db0d1dcda
+    extraccion: ok
+    notas: Modalidad ordinaria 2026-II, cronograma de inscripción FASE II.
+
+# Siguientes fuentes a inventariar (misma estructura):
+#  - Estatuto de la UNJBG (Res. Asamblea Universitaria Nº 290-2024-UN/JBG) — defu.unjbg.edu.pe/marco-legal.php
+#  - Reglamento General de la Universidad (R.C.U. Nº 13277-2016-UN/JBG) — web.unjbg.edu.pe/transparenciainst/reglamentoacademico.php
+#  - Reglamento de Grados y Títulos (R.C.U. Nº 19965-2023-UNJBG) y su modificación (Res. 17112-2026)
+#  - Reglamentos de posgrado, propiedad intelectual, movilidad PROMOERPU — mismo índice de transparencia
+#  - DASA preguntas frecuentes (dasa.unjbg.edu.pe/preguntas_frecuentes.html) — texto normativo divulgado
+#  - Resoluciones nuevas: resoluciones.unjbg.edu.pe y gob.pe/institucion/unjbg/normas-legales
