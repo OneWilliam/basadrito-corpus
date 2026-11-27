@@ -4,6 +4,65 @@
 # Hash = SHA-256 del archivo descargado; sirve para detectar cambios de versión.
 
 corpus:
+  - id: estatuto
+    titulo: Estatuto de la Universidad Nacional Jorge Basadre Grohmann
+    tipo: estatuto
+    vigente: true
+    url: https://drive.google.com/uc?export=download&id=1H8bWQDGGMBvjDtCZwAyAAMbE2lBxwwDN
+    procedencia: Resolución Asamblea Universitaria Nº 290-2024-UN/JBG; difundido por Defensoría Universitaria (defu.unjbg.edu.pe/marco-legal.php)
+    version: Aprobado 2024
+    fecha_publicacion: 2024-01-01  # verificar año exacto en el texto
+    fecha_consulta: 2026-11-27
+    sha256: 2ccc44813fbaae14a2e25e1cdc303b22e6647cf332afb5c99e5251d719202e2c
+    extraccion: ok
+    notas: Norma institucional superior interna; 73 páginas.
+
+  - id: ley-universitaria-30220
+    titulo: Ley Universitaria Nº 30220 (y modificatoria 30489)
+    tipo: ley
+    vigente: true
+    url: https://drive.google.com/uc?export=download&id=1hUoYz3145Ar-AijpabjCH9rcf5MLF1rR
+    procedencia: Ley del Estado Peruano; difundida por Defensoría Universitaria UNJBG
+    version: Ley 30220, con modificatoria Ley 30489
+    fecha_consulta: 2026-11-27
+    sha256: c246314807e0297b8868ddc0e39eb9f91b6d6d47d38d651f292f870e6daaa900
+    extraccion: ok
+    notas: "Base legal de todo el marco universitario (art. 102: desaprobación por 3 veces → separación un año)."
+
+  - id: reglamento-general
+    titulo: Reglamento General de la Universidad
+    tipo: reglamento
+    vigente: true
+    url: http://web.unjbg.edu.pe/transparenciainst/pdf/reglamento-general-unjbg.pdf
+    procedencia: Resolución Consejo Universitario Nº 13277-2016-UN/JBG; portal de transparencia institucional
+    version: 2016
+    fecha_consulta: 2026-11-27
+    sha256: 8899f1c748a77972a8d9a9940abcad7d4ca7bfd68ae322246bc4d07c98bde0a8
+    extraccion: pendiente_ocr  # PDF escaneado, 94 páginas
+
+  - id: reglamento-pregrado-2018
+    titulo: Reglamento Académico de Estudios de Pregrado (2018) — histórico
+    tipo: reglamento
+    vigente: false
+    url: http://web.unjbg.edu.pe/resoluciones/pdf/cu152112018.pdf
+    procedencia: Resolución Consejo Universitario; el 2023 (Res. 19935-2023) lo deja sin efecto para nuevos regímenes
+    version: 2018
+    fecha_consulta: 2026-11-27
+    sha256: 5759416b6266395bb676cb23bc523eb4abf943fdf9c0ca9ce8d78d3f9184893e
+    extraccion: pendiente_ocr  # PDF escaneado, 33 páginas
+    notas: El portal de facultades lo señala aplicable a quienes ingresaron desde 2018; el consultor debe distinguir según año de ingreso.
+
+  - id: reglamento-grados-titulos-2017
+    titulo: Reglamento de Grados y Títulos (2017, con modificación 2026 al art. 102)
+    tipo: reglamento
+    vigente: true
+    url: http://web.unjbg.edu.pe/resoluciones/pdf/cu138612017.pdf
+    procedencia: Resolución Consejo Universitario Nº 13861-2017-UNJBG; su art. 102 fue modificado por Res. C.U. Nº 17112-2026-UNJBG (24-07-2026)
+    version: 2017, modificatoria 2026
+    fecha_consulta: 2026-11-27
+    sha256: 78018f538dd8ab363f850b46196c15fd821e1279e94201fe0a9d93a8ca75a2e6
+    extraccion: pendiente_ocr  # PDF escaneado, 26 páginas; falta incorporar la Res. 17112-2026
+
   - id: reglamento-pregrado-2023
     titulo: Reglamento Académico de Estudios de Pregrado - UNJBG (2023)
     tipo: reglamento
