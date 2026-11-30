@@ -1,0 +1,206 @@
+{
+  "version": "1.0",
+  "idioma": "es-PE",
+  "descripcion": "Catálogo fijo de herramientas del consultor de Basadrito. Cada herramienta lee datos de la cuenta del estudiante (Intranet, Moodle y calendario oficial UNJBG) y devuelve JSON. El catálogo es también la lista de tools del MCP: no se agregan herramientas sin actualizar eval/benchmark_consultor.jsonl.",
+  "herramientas": [
+    {
+      "name": "promedio",
+      "description": "Devuelve el promedio ponderado por créditos, la escala y el detalle de notas finales por curso. Úsala cuando pregunten por notas, promedio, 'cómo voy', si aprobaron o desaprobaron un curso, o si el promedio alcanza para un trámite. Solo considera cursos con nota final registrada; si no hay ninguna, devuelve promedio nulo. No la uses para normativa (por ejemplo, cuántas veces se puede desaprobar un curso): eso se responde con el corpus normativo.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "curso": {
+            "type": "string",
+            "description": "Nombre o código del curso a filtrar, por ejemplo 'Cálculo II' o 'MAT-201'. Si se omite, promedia todos los cursos del periodo."
+          },
+          "periodo": {
+            "type": "string",
+            "enum": ["2026-I", "2026-II"],
+            "description": "Periodo académico en formato AAAA-Romano. Si se omite, se usa el periodo en curso."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "example": {
+        "args": {},
+        "resultado": {
+          "promedio": 15.5,
+          "escala": 20,
+          "cursos_con_nota": 6,
+          "cursos_totales": 6,
+          "detalle": [
+            {"curso": "Cálculo II", "codigo": "MAT-201", "creditos": 4, "nota": 14},
+            {"curso": "Física I", "codigo": "FIS-101", "creditos": 4, "nota": 16},
+            {"curso": "Programación I", "codigo": "INF-201", "creditos": 3, "nota": 18}
+          ]
+        }
+      }
+    },
+    {
+      "name": "proxima_clase",
+      "description": "Devuelve la siguiente sesión del horario matriculado: curso, código, fecha, día, hora de inicio y fin, aula y docente. Úsala para '¿qué clase sigue?', '¿a qué hora es mi clase?', '¿en qué aula me toca?'. No sirve para fechas institucionales del calendario académico (inicio de clases, parciales, matrícula): para eso usa fecha_calendario.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "curso": {
+            "type": "string",
+            "description": "Nombre o código del curso cuyas próximas sesiones se quieren consultar. Si se omite, devuelve la clase inmediatamente siguiente en el horario."
+          },
+          "desde": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Momento ISO 8601 desde el cual buscar la siguiente clase. Si se omite, se usa la hora actual del dispositivo."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "example": {
+        "args": {},
+        "resultado": {
+          "curso": "Programación I",
+          "codigo": "INF-201",
+          "fecha": "2026-12-01",
+          "dia": "martes",
+          "hora_inicio": "10:00",
+          "hora_fin": "12:00",
+          "aula": "B-204",
+          "docente": "Ing. Percy Chávez"
+        }
+      }
+    },
+    {
+      "name": "tareas_pendientes",
+      "description": "Lista las entregas y evaluaciones pendientes del aula virtual (Moodle) con curso, tipo y fecha de vencimiento; incluye el total. Úsala para '¿qué tareas tengo?', '¿qué me falta entregar?', '¿qué vence esta semana?', '¿tengo algo de Cálculo?'. No la uses para notas ya registradas ni para fechas del calendario académico.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "curso": {
+            "type": "string",
+            "description": "Nombre o código del curso por el que se filtra. Si se omite, devuelve todos los pendientes."
+          },
+          "dias": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Ventana en días desde ahora para filtrar vencimientos próximos. Si se omite, no se filtra por fecha."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "example": {
+        "args": {},
+        "resultado": {
+          "total": 3,
+          "tareas": [
+            {"curso": "Cálculo II", "nombre": "Práctica calificada 3", "tipo": "práctica", "vence": "2026-12-02"},
+            {"curso": "Física I", "nombre": "Informe de laboratorio 4", "tipo": "informe", "vence": "2026-12-04"},
+            {"curso": "Programación I", "nombre": "Avance de proyecto", "tipo": "proyecto", "vence": "2026-12-09"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "asistencia",
+      "description": "Devuelve el porcentaje de asistencia registrado, con sesiones asistidas, sesiones totales y faltas, de forma global o por curso. Úsala para '¿cómo va mi asistencia?', '¿cuántas faltas tengo?', '¿puedo faltar?'. El porcentaje es dato registrado, no interpretación normativa: el mínimo exigido se consulta en el reglamento académico.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "curso": {
+            "type": "string",
+            "description": "Nombre o código del curso. Si se omite, devuelve la asistencia global del periodo."
+          },
+          "periodo": {
+            "type": "string",
+            "enum": ["2026-I", "2026-II"],
+            "description": "Periodo académico en formato AAAA-Romano. Si se omite, se usa el periodo en curso."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "example": {
+        "args": {},
+        "resultado": {
+          "porcentaje": 86.0,
+          "sesiones": 86,
+          "asistidas": 74,
+          "faltas": 12,
+          "por_curso": [
+            {"curso": "Cálculo II", "porcentaje": 70.0, "sesiones": 20, "faltas": 6},
+            {"curso": "Física I", "porcentaje": 93.8, "sesiones": 16, "faltas": 1}
+          ]
+        }
+      }
+    },
+    {
+      "name": "creditos",
+      "description": "Devuelve los créditos aprobados, los que exige la malla y los que faltan, con el porcentaje de avance. Úsala para '¿cuántos créditos llevo?', '¿cuánto me falta para egresar?', '¿cómo voy en la malla?'. No sirve para decidir qué curso matricular: eso depende de prerrequisitos y oferta del ciclo.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "malla": {
+            "type": "string",
+            "enum": ["2018", "2023"],
+            "description": "Año de la malla curricular. Si se omite, se usa la malla vigente del estudiante según su año de ingreso."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "example": {
+        "args": {},
+        "resultado": {
+          "malla": "2023",
+          "aprobados": 96,
+          "total": 220,
+          "faltantes": 124,
+          "porcentaje": 43.6
+        }
+      }
+    },
+    {
+      "name": "fecha_calendario",
+      "description": "Consulta el Calendario Académico oficial de la UNJBG (Res. C.U. N° 24588-2026-UNJBG): matrícula regular y extemporánea, inicio y cierre de clases, evaluaciones parciales, sustitutorio, registro de notas y cierre de semestre. Úsala cuando pregunten por fechas institucionales del semestre académico. No la uses para la fecha de un examen propio del curso ni para horarios de clase (eso es proxima_clase); si el evento no está en el calendario, devuelve la lista vacía y la respuesta debe decir que no hay fecha oficial.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "evento": {
+            "type": "string",
+            "enum": [
+              "matricula_regular",
+              "matricula_extemporanea",
+              "inicio_clases",
+              "fin_clases",
+              "primera_evaluacion",
+              "segunda_evaluacion",
+              "sustitutorio",
+              "registro_notas",
+              "cierre_semestre"
+            ],
+            "description": "Evento del calendario académico que se quiere ubicar en el tiempo."
+          },
+          "periodo": {
+            "type": "string",
+            "enum": ["2026-I", "2026-II"],
+            "description": "Semestre académico en formato AAAA-Romano."
+          }
+        },
+        "required": ["evento", "periodo"],
+        "additionalProperties": false
+      },
+      "example": {
+        "args": {"evento": "inicio_clases", "periodo": "2026-II"},
+        "resultado": {
+          "evento": "inicio_clases",
+          "periodo": "2026-II",
+          "fecha_inicio": "2026-08-24",
+          "fecha_fin": "2026-08-24",
+          "fuente": "Res. C.U. N° 24588-2026-UNJBG"
+        }
+      }
+    }
+  ]
+}
